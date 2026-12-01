@@ -183,59 +183,71 @@ pre,
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.7rem;
   font-family: var(--font-sans);
-  font-size: 0.96rem;
-  font-weight: 600;
-  letter-spacing: 0.015em;
-  padding: 0.9rem 1.75rem;
-  border-radius: var(--radius-sm);
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 0.8rem 1.55rem;
+  border-radius: 9px;
   cursor: pointer;
-  transition: transform var(--transition-base), box-shadow var(--transition-base), background-color 180ms linear, border-color 180ms linear, color 180ms linear;
-  border: 1px solid transparent;
+  transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   white-space: nowrap;
   color: #ffffff;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 }
 
 .btn-primary {
-  background: var(--btn-subtle);
-  color: var(--btn-accent);
-  border-color: var(--btn-accent);
-  box-shadow: 0 4px 22px -2px var(--btn-glow);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 100%);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 4px 18px rgba(0, 0, 0, 0.24);
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  background: var(--btn-accent);
-  color: #070d20;
-  box-shadow: 0 8px 28px -2px var(--btn-glow-strong);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.07) 100%);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 6px 22px rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary:active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
 }
 
 .btn-secondary {
-  background: rgba(10, 17, 40, 0.85);
-  color: #ffffff;
-  border-color: var(--btn-border);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .btn-secondary:hover {
-  background: var(--btn-subtle);
-  border-color: var(--btn-accent);
-  color: var(--btn-accent);
-  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
 }
 
 .btn-ghost {
   background: transparent;
-  color: var(--btn-accent);
-  padding: 0.85rem 1.25rem;
-  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.72);
+  padding: 0.75rem 1.15rem;
+  font-size: 0.9rem;
   border: 1px solid transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .btn-ghost:hover {
-  background: var(--btn-subtle);
-  border-color: var(--btn-border);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 .site-header {
@@ -313,79 +325,86 @@ pre,
 }
 
 .nav-link {
-  font-size: 0.95rem;
+  font-size: 0.93rem;
   font-weight: 500;
-  color: #ffffff;
-  padding: 0.55rem 1rem;
-  border-radius: var(--radius-sm);
+  color: rgba(255, 255, 255, 0.68);
+  padding: 0.5rem 0.95rem;
+  border-radius: 8px;
   border: 1px solid transparent;
-  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .nav-link:hover,
 .nav-link.active {
-  color: var(--accent-terminal);
-  background: var(--accent-subtle);
-  border-color: var(--border-subtle);
+  color: #ffffff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 .nav-cta {
   margin-left: 0.65rem;
-  padding: 0.65rem 1.35rem;
-  font-size: 0.9rem;
+  padding: 0.6rem 1.25rem;
+  font-size: 0.88rem;
 }
 
 .lang-switcher {
   display: inline-flex;
   align-items: center;
   gap: 0.2rem;
-  background: rgba(7, 12, 29, 0.85);
-  border: 1px solid var(--border-blue);
-  border-radius: var(--radius-full);
-  padding: 0.25rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 9px;
+  padding: 0.22rem;
   margin-left: 0.4rem;
 }
 
 .lang-btn {
   background: transparent;
-  border: none;
-  color: #ffffff;
+  border: 1px solid transparent;
+  color: rgba(255, 255, 255, 0.58);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  padding: 0.3rem 0.65rem;
-  border-radius: var(--radius-full);
+  font-size: 0.76rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 6px;
   cursor: pointer;
-  opacity: 0.65;
   transition: all var(--transition-fast);
 }
 
 .lang-btn:hover {
-  opacity: 1;
+  color: #ffffff;
 }
 
 .lang-btn.active {
-  background: var(--accent-subtle);
-  color: var(--accent-terminal);
-  opacity: 1;
-  box-shadow: 0 0 10px var(--accent-glow);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  color: #ffffff;
 }
 
 .mobile-menu-btn {
   display: none;
-  background: transparent;
-  border: 1px solid var(--border-subtle);
-  color: var(--accent-terminal);
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: border-color var(--transition-fast);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: border-color var(--transition-fast), background var(--transition-fast);
 }
 
 .mobile-menu-btn:hover {
-  border-color: var(--accent-terminal);
+  border-color: rgba(255, 255, 255, 0.32);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
 }
 
 .hero {
@@ -689,28 +708,33 @@ pre,
   --btn-subtle: var(--accent-subtle);
   --btn-border: var(--border-blue);
   --btn-glow: var(--accent-glow);
-  background: var(--bg-surface);
-  color: #ffffff;
-  border: 1px solid var(--border-subtle);
-  padding: 0.6rem 1.25rem;
-  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.66);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.52rem 1.15rem;
+  border-radius: 8px;
   font-family: var(--font-sans);
-  font-size: 0.88rem;
+  font-size: 0.87rem;
   font-weight: 500;
   cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition: all var(--transition-fast);
 }
 
 .filter-btn:hover {
-  color: var(--btn-accent);
-  border-color: var(--btn-border);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
 }
 
 .filter-btn.active {
-  background: var(--btn-subtle);
-  color: var(--btn-accent);
-  border-color: var(--btn-accent);
-  box-shadow: 0 0 16px var(--btn-glow);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 4px 14px rgba(0, 0, 0, 0.22);
 }
 
 .projects-grid {
@@ -951,20 +975,23 @@ pre,
 }
 
 .modal-close {
-  background: var(--accent-subtle);
-  border: 1px solid var(--border-blue);
-  color: var(--accent-terminal);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  color: #ffffff;
   width: 38px;
   height: 38px;
-  border-radius: var(--radius-sm);
+  border-radius: 8px;
   cursor: pointer;
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
 }
 
 .modal-close:hover {
-  border-color: var(--accent-terminal);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.06) 100%);
+  border-color: rgba(255, 255, 255, 0.32);
 }
 
 .modal-body p {
@@ -1023,22 +1050,26 @@ pre,
   --btn-accent: var(--accent-terminal);
   --btn-subtle: var(--accent-subtle);
   --btn-border: var(--border-blue);
-  background: var(--btn-subtle);
-  color: var(--btn-accent);
-  border: 1px solid var(--btn-border);
-  padding: 0.45rem 0.95rem;
-  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  padding: 0.42rem 0.9rem;
+  border-radius: 7px;
   font-family: var(--font-sans);
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition: all var(--transition-fast);
 }
 
 .copy-btn:hover {
-  background: var(--btn-accent);
-  color: #070d20;
-  border-color: var(--btn-accent);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.07) 100%);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
 
 .social-links-grid {
@@ -1052,16 +1083,19 @@ pre,
   align-items: center;
   gap: 1.1rem;
   padding: 1.25rem 1.4rem;
-  background: rgba(7, 12, 29, 0.8);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  transition: all var(--transition-base);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 12px;
+  transition: all var(--transition-fast);
 }
 
 .social-card:hover {
-  border-color: var(--accent-terminal);
-  background: var(--accent-subtle);
-  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.28);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 8px 24px rgba(0, 0, 0, 0.24);
 }
 
 .social-icon {
