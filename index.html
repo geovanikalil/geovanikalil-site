@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="src/wired.css?v=3" />
+  <link rel="stylesheet" href="src/wired.css?v=5" />
 </head>
 <body>
   <div class="bg-ambient" aria-hidden="true">
@@ -51,8 +51,34 @@
         </nav>
 
         <div class="lang-switcher" role="group" aria-label="idioma / language">
-          <button type="button" class="lang-btn active" data-lang="pt">pt</button>
-          <button type="button" class="lang-btn" data-lang="en">en</button>
+          <button type="button" class="lang-btn active" data-lang="pt" aria-label="português" title="português">
+            <svg class="flag-icon" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true">
+              <rect width="24" height="16" rx="1.5" fill="#009B3A"/>
+              <polygon points="12,2.2 21.6,8 12,13.8 2.4,8" fill="#FFDF00"/>
+              <circle cx="12" cy="8" r="3.4" fill="#002776"/>
+              <path d="M8.8,7.3 C10.8,6.7 13.4,7.1 15.2,8.4" fill="none" stroke="#FFFFFF" stroke-width="0.7" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button type="button" class="lang-btn" data-lang="en" aria-label="english" title="english">
+            <svg class="flag-icon" viewBox="0 0 24 16" width="20" height="14" aria-hidden="true">
+              <rect width="24" height="16" rx="1.5" fill="#B22234"/>
+              <g fill="#FFFFFF">
+                <rect y="1.23" width="24" height="1.23"/>
+                <rect y="3.69" width="24" height="1.23"/>
+                <rect y="6.15" width="24" height="1.23"/>
+                <rect y="8.62" width="24" height="1.23"/>
+                <rect y="11.08" width="24" height="1.23"/>
+                <rect y="13.54" width="24" height="1.23"/>
+              </g>
+              <rect width="10.4" height="8.62" rx="0.5" fill="#3C3B6E"/>
+              <g fill="#FFFFFF">
+                <circle cx="2" cy="1.8" r="0.55"/><circle cx="4.2" cy="1.8" r="0.55"/><circle cx="6.4" cy="1.8" r="0.55"/><circle cx="8.6" cy="1.8" r="0.55"/>
+                <circle cx="3.1" cy="3.5" r="0.55"/><circle cx="5.3" cy="3.5" r="0.55"/><circle cx="7.5" cy="3.5" r="0.55"/>
+                <circle cx="2" cy="5.2" r="0.55"/><circle cx="4.2" cy="5.2" r="0.55"/><circle cx="6.4" cy="5.2" r="0.55"/><circle cx="8.6" cy="5.2" r="0.55"/>
+                <circle cx="3.1" cy="6.9" r="0.55"/><circle cx="5.3" cy="6.9" r="0.55"/><circle cx="7.5" cy="6.9" r="0.55"/>
+              </g>
+            </svg>
+          </button>
         </div>
 
         <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="menu" aria-expanded="false">
@@ -381,6 +407,6 @@ export default developer;</code></pre>
   </footer>
 
   <script src="src/content.js?v=2"></script>
-  <script src="src/kll.js?v=2"></script>
+  <script src="src/kll.js?v=3"></script>
 </body>
 </html>
