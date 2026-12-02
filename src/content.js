@@ -148,8 +148,8 @@ window.SITE_DATA = {
         en: 'computer vision & deep learning',
       },
       title: {
-        pt: 'projeto #01 — visão computacional & deep learning',
-        en: 'project #01 — computer vision & deep learning',
+        pt: 'projeto 01 — visão computacional & deep learning',
+        en: 'project 01 — computer vision & deep learning',
       },
       description: {
         pt: '[projeto 01 - descrição]',
@@ -167,8 +167,8 @@ window.SITE_DATA = {
         en: 'data analysis',
       },
       title: {
-        pt: 'projeto #02 — análise & engenharia de dados',
-        en: 'project #02 — data analysis & engineering',
+        pt: 'projeto 02 — análise & engenharia de dados',
+        en: 'project 02 — data analysis & engineering',
       },
       description: {
         pt: '[projeto 02 - descrição]',
@@ -186,8 +186,8 @@ window.SITE_DATA = {
         en: 'software engineering',
       },
       title: {
-        pt: 'projeto #03 — arquitetura & engenharia de software',
-        en: 'project #03 — software architecture & engineering',
+        pt: 'projeto 03 — arquitetura & engenharia de software',
+        en: 'project 03 — software architecture & engineering',
       },
       description: {
         pt: '[projeto 03 - descrição]',
@@ -215,8 +215,8 @@ window.SITE_DATA = {
         en: '[article 01 - read time]',
       },
       title: {
-        pt: 'artigo #01 — deep learning e percepção visual em sistemas modernos',
-        en: 'article #01 — deep learning and visual perception in modern systems',
+        pt: 'artigo 01 — deep learning e percepção visual em sistemas modernos',
+        en: 'article 01 — deep learning and visual perception in modern systems',
       },
       summary: {
         pt: '[artigo 01 - resumo]',
@@ -242,8 +242,8 @@ window.SITE_DATA = {
         en: '[article 02 - read time]',
       },
       title: {
-        pt: 'artigo #02 — engenharia, dados e filosofia em sistemas complexos',
-        en: 'article #02 — engineering, data and philosophy in complex systems',
+        pt: 'artigo 02 — engenharia, dados e filosofia em sistemas complexos',
+        en: 'article 02 — engineering, data and philosophy in complex systems',
       },
       summary: {
         pt: '[artigo 02 - resumo]',
