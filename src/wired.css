@@ -150,15 +150,21 @@ pre,
   font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: 0.05em;
-  color: rgba(255, 255, 255, 0.92);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.04);
+  border: none;
+  box-shadow: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   padding: 0.42rem 1rem;
   border-radius: var(--radius-full);
   margin-bottom: 1.35rem;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.section-eyebrow:hover {
+  background: var(--accent-subtle);
+  color: #ffffff;
 }
 
 .section-title {
@@ -194,47 +200,37 @@ pre,
   padding: 0.8rem 1.55rem;
   border-radius: var(--radius-md);
   cursor: pointer;
-  transition: background var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  transition: background var(--transition-fast), color var(--transition-fast);
+  border: none;
+  box-shadow: none;
   white-space: nowrap;
   color: #ffffff;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .btn-primary {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 100%);
+  background: rgba(255, 255, 255, 0.06);
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.18);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
-    0 4px 18px rgba(0, 0, 0, 0.24);
 }
 
 .btn-primary:hover {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.07) 100%);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.34);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.34),
-    0 6px 22px rgba(0, 0, 0, 0.3);
+  background: var(--btn-subtle);
+  color: var(--btn-accent);
 }
 
 .btn-primary:active {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+  background: rgba(255, 255, 255, 0.09);
 }
 
 .btn-secondary {
   background: rgba(255, 255, 255, 0.04);
   color: rgba(255, 255, 255, 0.85);
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
 
 .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.24);
-  color: #ffffff;
+  background: var(--btn-subtle);
+  color: var(--btn-accent);
 }
 
 .btn-ghost {
@@ -242,15 +238,13 @@ pre,
   color: rgba(255, 255, 255, 0.72);
   padding: 0.75rem 1.15rem;
   font-size: 0.9rem;
-  border: 1px solid transparent;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
 
 .btn-ghost:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.12);
+  color: var(--btn-accent);
+  background: var(--btn-subtle);
 }
 
 .site-header {
@@ -261,16 +255,16 @@ pre,
   height: var(--header-height);
   z-index: 100;
   background: transparent;
-  transition: background var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base), backdrop-filter var(--transition-base);
-  border-bottom: 1px solid transparent;
+  transition: background var(--transition-base), backdrop-filter var(--transition-base);
+  border-bottom: none;
 }
 
 .site-header.scrolled {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
+  background: rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border-bottom-color: rgba(255, 255, 255, 0.1);
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  border-bottom: none;
+  box-shadow: none;
 }
 
 .nav-container {
@@ -292,8 +286,8 @@ pre,
   width: 44px;
   height: 44px;
   border-radius: var(--radius-md);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  border: none;
   display: grid;
   place-items: center;
   font-family: var(--font-serif-logo);
@@ -302,10 +296,15 @@ pre,
   line-height: 1;
   letter-spacing: 0.02em;
   color: #ecf8ff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  transition: border-color 180ms linear, box-shadow 180ms linear;
+  box-shadow: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.brand:hover .brand-mark {
+  background: var(--accent-subtle);
+  color: var(--accent-terminal);
 }
 
 .brand-text {
@@ -336,16 +335,17 @@ pre,
   color: rgba(255, 255, 255, 0.68);
   padding: 0.5rem 0.95rem;
   border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+  border: none;
+  background: transparent;
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .nav-link:hover,
 .nav-link.active {
   color: #ffffff;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  background: var(--accent-subtle);
+  border: none;
+  box-shadow: none;
 }
 
 .nav-cta {
@@ -359,8 +359,8 @@ pre,
   align-items: center;
   gap: 0.2rem;
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  border: none;
+  box-shadow: none;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-radius: var(--radius-md);
@@ -370,32 +370,33 @@ pre,
 
 .lang-btn {
   background: transparent;
-  border: 1px solid transparent;
+  border: none;
   color: rgba(255, 255, 255, 0.58);
   font-family: var(--font-mono);
   font-size: 0.76rem;
   padding: 0.28rem 0.62rem;
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: all var(--transition-fast);
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .lang-btn:hover {
   color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
 }
 
 .lang-btn.active {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
-  border-color: rgba(255, 255, 255, 0.18);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24);
-  color: #ffffff;
+  background: var(--accent-subtle);
+  border: none;
+  box-shadow: none;
+  color: var(--accent-terminal);
 }
 
 .mobile-menu-btn {
   display: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  box-shadow: none;
   color: #ffffff;
   width: 42px;
   height: 42px;
@@ -405,12 +406,12 @@ pre,
   cursor: pointer;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  transition: border-color var(--transition-fast), background var(--transition-fast);
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .mobile-menu-btn:hover {
-  border-color: rgba(255, 255, 255, 0.32);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
+  background: var(--accent-subtle);
+  color: var(--accent-terminal);
 }
 
 .hero {
@@ -434,11 +435,11 @@ pre,
   gap: 0.75rem;
   padding: 0.48rem 1.1rem;
   border-radius: var(--radius-full);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(16px) saturate(150%);
-  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  background: rgba(255, 255, 255, 0.04);
+  border: none;
+  box-shadow: none;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   font-size: 0.84rem;
   color: rgba(255, 255, 255, 0.9);
   margin-bottom: 2rem;
@@ -694,19 +695,18 @@ pre,
   align-items: center;
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.86);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.05);
+  border: none;
+  box-shadow: none;
   padding: 0.4rem 0.85rem;
   border-radius: var(--radius-sm);
-  transition: all var(--transition-fast);
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .tag:hover {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%);
-  border-color: rgba(255, 255, 255, 0.28);
-  color: #ffffff;
+  background: var(--accent-subtle);
+  color: var(--accent-terminal);
 }
 
 .projects-toolbar {
@@ -729,33 +729,31 @@ pre,
   --btn-subtle: var(--accent-subtle);
   --btn-border: var(--border-blue);
   --btn-glow: var(--accent-glow);
-  background: rgba(255, 255, 255, 0.03);
-  color: rgba(255, 255, 255, 0.66);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.64);
+  border: none;
+  box-shadow: none;
   padding: 0.52rem 1.15rem;
   border-radius: var(--radius-md);
   font-family: var(--font-sans);
   font-size: 0.87rem;
   font-weight: 500;
   cursor: pointer;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: all var(--transition-fast);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .filter-btn:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--btn-accent);
+  background: var(--btn-subtle);
 }
 
 .filter-btn.active {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.24);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.26),
-    0 4px 14px rgba(0, 0, 0, 0.22);
+  background: var(--btn-subtle);
+  color: var(--btn-accent);
+  border: none;
+  box-shadow: none;
 }
 
 .projects-grid {
@@ -913,11 +911,11 @@ pre,
 
 .article-topic {
   color: rgba(255, 255, 255, 0.9);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%);
+  background: rgba(255, 255, 255, 0.06);
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  border: none;
+  box-shadow: none;
 }
 
 .article-title {
@@ -998,9 +996,9 @@ pre,
 }
 
 .modal-close {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  border: none;
+  box-shadow: none;
   color: #ffffff;
   width: 38px;
   height: 38px;
@@ -1009,12 +1007,12 @@ pre,
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  transition: background var(--transition-fast), border-color var(--transition-fast);
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .modal-close:hover {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0.06) 100%);
-  border-color: rgba(255, 255, 255, 0.32);
+  background: var(--accent-subtle);
+  color: var(--accent-terminal);
 }
 
 .modal-body p {
@@ -1080,10 +1078,10 @@ pre,
   --btn-accent: var(--accent-terminal);
   --btn-subtle: var(--accent-subtle);
   --btn-border: var(--border-blue);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.04) 100%);
+  background: rgba(255, 255, 255, 0.06);
   color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  border: none;
+  box-shadow: none;
   padding: 0.42rem 0.9rem;
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
@@ -1092,14 +1090,12 @@ pre,
   cursor: pointer;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  transition: all var(--transition-fast);
+  transition: background var(--transition-fast), color var(--transition-fast);
 }
 
 .copy-btn:hover {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.07) 100%);
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.32);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  background: var(--btn-subtle);
+  color: var(--btn-accent);
 }
 
 .social-links-grid {
@@ -1113,19 +1109,17 @@ pre,
   align-items: center;
   gap: 1.1rem;
   padding: 1.25rem 1.4rem;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.04);
+  border: none;
+  box-shadow: none;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-radius: var(--radius-md);
-  transition: all var(--transition-fast);
+  transition: background var(--transition-fast);
 }
 
 .social-card:hover {
-  border-color: rgba(255, 255, 255, 0.28);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.04) 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.24), 0 8px 24px rgba(0, 0, 0, 0.24);
+  background: var(--accent-subtle);
 }
 
 .social-icon {
