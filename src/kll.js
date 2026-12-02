@@ -114,7 +114,7 @@
       { passive: true }
     );
 
-    // Gerador procedural de nuvens/plumas orgânicas de fumaça (sem aspecto de círculos perfeitos)
+    // Gerador procedural de plumas orgânicas de fumaça com filamentos e contraste real
     function createSmokeSprite(r, g, b, seedOffset) {
       const size = 320;
       const off = document.createElement('canvas');
@@ -124,23 +124,23 @@
       const cx = size / 2;
       const cy = size / 2;
 
-      let s = 1337 + seedOffset * 97;
+      let s = 2049 + seedOffset * 131;
       function rand() {
         s = (s * 16807) % 2147483647;
         return (s - 1) / 2147483646;
       }
 
-      // 26 camadas assimétricas de filamentos e dobras de fumaça
-      for (let i = 0; i < 26; i++) {
+      // 14 filamentos alongados e assimétricos para formar dobras nítidas de fumaça
+      for (let i = 0; i < 14; i++) {
         const ang = rand() * Math.PI * 2;
-        const dist = rand() * size * 0.24;
+        const dist = rand() * size * 0.22;
         const px = cx + Math.cos(ang) * dist;
-        const py = cy + Math.sin(ang) * dist * 0.85;
-        const rad = size * (0.12 + rand() * 0.2);
-        const sx = 0.75 + rand() * 0.9;
-        const sy = 0.55 + rand() * 0.65;
+        const py = cy + Math.sin(ang) * dist * 0.9;
+        const rad = size * (0.09 + rand() * 0.14);
+        const sx = 1.0 + rand() * 1.15;
+        const sy = 0.38 + rand() * 0.45;
         const rot = rand() * Math.PI;
-        const op = 0.045 + rand() * 0.065;
+        const op = 0.08 + rand() * 0.09;
 
         octx.save();
         octx.translate(px, py);
@@ -149,7 +149,7 @@
 
         const grad = octx.createRadialGradient(0, 0, rad * 0.05, 0, 0, rad);
         grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${op})`);
-        grad.addColorStop(0.55, `rgba(${r}, ${g}, ${b}, ${op * 0.42})`);
+        grad.addColorStop(0.5, `rgba(${r}, ${g}, ${b}, ${op * 0.45})`);
         grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
 
         octx.fillStyle = grad;
@@ -159,16 +159,16 @@
         octx.restore();
       }
 
-      // Esculpe vazios suaves internos para dar textura real de névoa/fumaça se abrindo
+      // Recortes internos mais evidentes para criar buracos e redemoinhos visíveis na fumaça
       octx.globalCompositeOperation = 'destination-out';
-      for (let j = 0; j < 6; j++) {
+      for (let j = 0; j < 8; j++) {
         const ang = rand() * Math.PI * 2;
-        const dist = size * (0.08 + rand() * 0.2);
+        const dist = size * (0.06 + rand() * 0.22);
         const px = cx + Math.cos(ang) * dist;
         const py = cy + Math.sin(ang) * dist;
-        const rad = size * (0.08 + rand() * 0.12);
+        const rad = size * (0.07 + rand() * 0.11);
         const cut = octx.createRadialGradient(px, py, 0, px, py, rad);
-        cut.addColorStop(0, 'rgba(0, 0, 0, 0.22)');
+        cut.addColorStop(0, 'rgba(0, 0, 0, 0.52)');
         cut.addColorStop(1, 'rgba(0, 0, 0, 0)');
         octx.fillStyle = cut;
         octx.beginPath();
@@ -179,41 +179,42 @@
       return off;
     }
 
+    // Tons azuis iluminados (azul ciano / gelo) para ter o mesmo contraste e nitidez do verde
     const blueSprites = [
-      createSmokeSprite(56, 156, 250, 1),
-      createSmokeSprite(76, 178, 255, 2),
-      createSmokeSprite(42, 128, 238, 3),
+      createSmokeSprite(110, 205, 255, 1),
+      createSmokeSprite(72, 178, 255, 2),
+      createSmokeSprite(150, 224, 255, 3),
     ];
 
     const greenSprites = [
       createSmokeSprite(15, 240, 91, 1),
-      createSmokeSprite(48, 242, 128, 2),
-      createSmokeSprite(12, 210, 82, 3),
+      createSmokeSprite(58, 245, 134, 2),
+      createSmokeSprite(22, 218, 96, 3),
     ];
 
     const darkSprites = [
-      createSmokeSprite(4, 8, 20, 4),
-      createSmokeSprite(3, 6, 16, 5),
+      createSmokeSprite(3, 6, 16, 4),
+      createSmokeSprite(2, 5, 14, 5),
     ];
 
-    const PUFF_COUNT = 26;
+    const PUFF_COUNT = 22;
     const puffs = [];
 
     function createPuff(index) {
-      const size = 340 + Math.random() * 440;
-      const isDark = index % 5 === 0;
+      const size = 270 + Math.random() * 250;
+      const isDark = index % 4 === 0;
       return {
-        x: Math.random() * (width + 200) - 100,
-        y: (index / PUFF_COUNT) * (height + size * 1.4) - size * 0.5,
+        x: Math.random() * (width + 160) - 80,
+        y: (index / PUFF_COUNT) * (height + size * 1.2) - size * 0.4,
         size,
-        vy: 0.16 + Math.random() * 0.22,
-        swayAmp: 0.16 + Math.random() * 0.26,
-        swayFreq: 0.0018 + Math.random() * 0.0022,
+        vy: 0.42 + Math.random() * 0.36,
+        swayAmp: 0.32 + Math.random() * 0.35,
+        swayFreq: 0.0045 + Math.random() * 0.004,
         phase: Math.random() * Math.PI * 2,
         angle: Math.random() * Math.PI * 2,
-        rotSpeed: (Math.random() - 0.5) * 0.0022,
-        alpha: isDark ? 0.42 + Math.random() * 0.2 : 0.42 + Math.random() * 0.32,
-        toneShift: (Math.random() - 0.5) * 0.18,
+        rotSpeed: (Math.random() - 0.5) * 0.005,
+        alpha: isDark ? 0.55 + Math.random() * 0.2 : 0.38 + Math.random() * 0.26,
+        toneShift: (Math.random() - 0.5) * 0.16,
         spriteIdx: index % blueSprites.length,
         darkIdx: index % darkSprites.length,
         isDark,
@@ -233,9 +234,9 @@
       tick += 1;
       scrollBoost *= 0.92;
 
-      const bgR = Math.round(lerp(6, 4, scrollProgress));
-      const bgG = Math.round(lerp(12, 19, scrollProgress));
-      const bgB = Math.round(lerp(30, 22, scrollProgress));
+      const bgR = Math.round(lerp(4, 3, scrollProgress));
+      const bgG = Math.round(lerp(9, 15, scrollProgress));
+      const bgB = Math.round(lerp(24, 18, scrollProgress));
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
       ctx.fillStyle = `rgb(${bgR}, ${bgG}, ${bgB})`;
@@ -244,20 +245,20 @@
       for (let i = 0; i < puffs.length; i++) {
         const p = puffs[i];
 
-        p.y -= p.vy + scrollBoost * 0.12;
+        p.y -= p.vy + scrollBoost * 0.2;
         p.x += Math.sin(tick * p.swayFreq + p.phase) * p.swayAmp;
         p.angle += p.rotSpeed;
 
         const half = p.size * 0.6;
         if (p.y < -half) {
           p.y = height + half;
-          p.x = Math.random() * (width + 160) - 80;
+          p.x = Math.random() * (width + 140) - 70;
         } else if (p.y > height + half * 1.2) {
           p.y = -half;
-          p.x = Math.random() * (width + 160) - 80;
+          p.x = Math.random() * (width + 140) - 70;
         }
 
-        const breath = 1 + Math.sin(tick * 0.003 + p.phase) * 0.08;
+        const breath = 1 + Math.sin(tick * 0.005 + p.phase) * 0.1;
         const drawSize = p.size * breath;
 
         ctx.save();
@@ -270,7 +271,7 @@
           ctx.drawImage(darkSprites[p.darkIdx], -drawSize / 2, -drawSize / 2, drawSize, drawSize);
         } else {
           const t = Math.min(1, Math.max(0, scrollProgress + p.toneShift));
-          ctx.globalCompositeOperation = 'screen';
+          ctx.globalCompositeOperation = 'source-over';
 
           if (1 - t > 0.01) {
             ctx.globalAlpha = p.alpha * (1 - t);
