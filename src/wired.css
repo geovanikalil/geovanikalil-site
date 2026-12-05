@@ -9,24 +9,24 @@
 }
 
 :root {
-  --bg-primary: #09181A;
-  --bg-secondary: #061214;
-  --bg-surface: rgba(13, 34, 36, 0.78);
-  --bg-surface-hover: rgba(18, 46, 49, 0.92);
-  --bg-elevated: #0e2427;
+  --bg-primary: #103034;
+  --bg-secondary: #0a2023;
+  --bg-surface: rgba(18, 48, 52, 0.72);
+  --bg-surface-hover: rgba(24, 62, 66, 0.88);
+  --bg-elevated: #143a3f;
 
   --text-primary: #ffffff;
   --text-secondary: #ffffff;
   --text-muted: #ffffff;
 
   --accent-terminal: rgb(133, 206, 209);
-  --accent-glow: rgba(133, 206, 209, 0.22);
-  --accent-glow-strong: rgba(133, 206, 209, 0.4);
-  --accent-subtle: rgba(133, 206, 209, 0.14);
+  --accent-glow: rgba(133, 206, 209, 0.32);
+  --accent-glow-strong: rgba(133, 206, 209, 0.52);
+  --accent-subtle: rgba(133, 206, 209, 0.22);
 
-  --border-subtle: rgba(133, 206, 209, 0.18);
-  --border-blue: rgba(133, 206, 209, 0.36);
-  --border-blue-strong: rgba(133, 206, 209, 0.72);
+  --border-subtle: rgba(133, 206, 209, 0.28);
+  --border-blue: rgba(133, 206, 209, 0.45);
+  --border-blue-strong: rgba(133, 206, 209, 0.8);
 
   --font-display: 'Planet Kosmos', Arial, sans-serif;
   --font-sans: Arial, Helvetica, sans-serif;
@@ -75,7 +75,7 @@ body {
   z-index: -2;
   pointer-events: none;
   overflow: hidden;
-  background-color: #071416;
+  background-color: #103034;
 }
 
 .smoke-canvas {
@@ -84,8 +84,8 @@ body {
   width: 100%;
   height: 100%;
   display: block;
-  filter: blur(6px);
-  opacity: 0.96;
+  filter: blur(5px);
+  opacity: 1;
 }
 
 .bg-grid {
@@ -93,9 +93,9 @@ body {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  backdrop-filter: blur(5px) saturate(118%);
-  -webkit-backdrop-filter: blur(5px) saturate(118%);
-  background-color: rgba(7, 20, 22, 0.14);
+  backdrop-filter: blur(4px) saturate(125%);
+  -webkit-backdrop-filter: blur(4px) saturate(125%);
+  background-color: rgba(16, 48, 52, 0.08);
 }
 
 ::selection {

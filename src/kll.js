@@ -37,12 +37,12 @@
     const b = lerpChannel(209, 91, progress);
 
     rootStyle.setProperty('--accent-terminal', `rgb(${r}, ${g}, ${b})`);
-    rootStyle.setProperty('--accent-glow', `rgba(${r}, ${g}, ${b}, 0.22)`);
-    rootStyle.setProperty('--accent-glow-strong', `rgba(${r}, ${g}, ${b}, 0.4)`);
-    rootStyle.setProperty('--accent-subtle', `rgba(${r}, ${g}, ${b}, 0.14)`);
-    rootStyle.setProperty('--border-subtle', `rgba(${r}, ${g}, ${b}, 0.18)`);
-    rootStyle.setProperty('--border-blue', `rgba(${r}, ${g}, ${b}, 0.36)`);
-    rootStyle.setProperty('--border-blue-strong', `rgba(${r}, ${g}, ${b}, 0.72)`);
+    rootStyle.setProperty('--accent-glow', `rgba(${r}, ${g}, ${b}, 0.32)`);
+    rootStyle.setProperty('--accent-glow-strong', `rgba(${r}, ${g}, ${b}, 0.52)`);
+    rootStyle.setProperty('--accent-subtle', `rgba(${r}, ${g}, ${b}, 0.22)`);
+    rootStyle.setProperty('--border-subtle', `rgba(${r}, ${g}, ${b}, 0.28)`);
+    rootStyle.setProperty('--border-blue', `rgba(${r}, ${g}, ${b}, 0.45)`);
+    rootStyle.setProperty('--border-blue-strong', `rgba(${r}, ${g}, ${b}, 0.8)`);
 
     const docHeight = Math.max(1, document.documentElement.scrollHeight);
     const allButtons = document.querySelectorAll('.btn, .filter-btn, .copy-btn');
@@ -57,10 +57,10 @@
       const bb = lerpChannel(209, 91, tBtn);
 
       btn.style.setProperty('--btn-accent', `rgb(${br}, ${bg}, ${bb})`);
-      btn.style.setProperty('--btn-glow', `rgba(${br}, ${bg}, ${bb}, 0.22)`);
-      btn.style.setProperty('--btn-glow-strong', `rgba(${br}, ${bg}, ${bb}, 0.4)`);
-      btn.style.setProperty('--btn-subtle', `rgba(${br}, ${bg}, ${bb}, 0.14)`);
-      btn.style.setProperty('--btn-border', `rgba(${br}, ${bg}, ${bb}, 0.42)`);
+      btn.style.setProperty('--btn-glow', `rgba(${br}, ${bg}, ${bb}, 0.3)`);
+      btn.style.setProperty('--btn-glow-strong', `rgba(${br}, ${bg}, ${bb}, 0.5)`);
+      btn.style.setProperty('--btn-subtle', `rgba(${br}, ${bg}, ${bb}, 0.22)`);
+      btn.style.setProperty('--btn-border', `rgba(${br}, ${bg}, ${bb}, 0.5)`);
     });
   }
 
@@ -130,17 +130,17 @@
         return (s - 1) / 2147483646;
       }
 
-      // 14 filamentos alongados e assimétricos para formar dobras nítidas de fumaça
-      for (let i = 0; i < 14; i++) {
+      // 16 filamentos alongados e bem visíveis de fumaça
+      for (let i = 0; i < 16; i++) {
         const ang = rand() * Math.PI * 2;
         const dist = rand() * size * 0.22;
         const px = cx + Math.cos(ang) * dist;
         const py = cy + Math.sin(ang) * dist * 0.9;
-        const rad = size * (0.09 + rand() * 0.14);
+        const rad = size * (0.11 + rand() * 0.15);
         const sx = 1.0 + rand() * 1.15;
-        const sy = 0.38 + rand() * 0.45;
+        const sy = 0.42 + rand() * 0.48;
         const rot = rand() * Math.PI;
-        const op = 0.08 + rand() * 0.09;
+        const op = 0.15 + rand() * 0.12;
 
         octx.save();
         octx.translate(px, py);
@@ -149,7 +149,7 @@
 
         const grad = octx.createRadialGradient(0, 0, rad * 0.05, 0, 0, rad);
         grad.addColorStop(0, `rgba(${r}, ${g}, ${b}, ${op})`);
-        grad.addColorStop(0.5, `rgba(${r}, ${g}, ${b}, ${op * 0.45})`);
+        grad.addColorStop(0.55, `rgba(${r}, ${g}, ${b}, ${op * 0.52})`);
         grad.addColorStop(1, `rgba(${r}, ${g}, ${b}, 0)`);
 
         octx.fillStyle = grad;
@@ -159,16 +159,16 @@
         octx.restore();
       }
 
-      // Recortes internos mais evidentes para criar buracos e redemoinhos visíveis na fumaça
+      // Recortes internos suaves para manter textura de dobras sem apagar a cor
       octx.globalCompositeOperation = 'destination-out';
-      for (let j = 0; j < 8; j++) {
+      for (let j = 0; j < 7; j++) {
         const ang = rand() * Math.PI * 2;
-        const dist = size * (0.06 + rand() * 0.22);
+        const dist = size * (0.08 + rand() * 0.22);
         const px = cx + Math.cos(ang) * dist;
         const py = cy + Math.sin(ang) * dist;
-        const rad = size * (0.07 + rand() * 0.11);
+        const rad = size * (0.07 + rand() * 0.1);
         const cut = octx.createRadialGradient(px, py, 0, px, py, rad);
-        cut.addColorStop(0, 'rgba(0, 0, 0, 0.52)');
+        cut.addColorStop(0, 'rgba(0, 0, 0, 0.36)');
         cut.addColorStop(1, 'rgba(0, 0, 0, 0)');
         octx.fillStyle = cut;
         octx.beginPath();
@@ -179,11 +179,11 @@
       return off;
     }
 
-    // Tons Aqua Splash (#85CED1) iluminados para destaque nítido no topo
+    // Tons Aqua Splash (#85CED1) bem evidentes e vibrantes no topo
     const aquaSprites = [
       createSmokeSprite(133, 206, 209, 1),
-      createSmokeSprite(156, 222, 224, 2),
-      createSmokeSprite(104, 186, 190, 3),
+      createSmokeSprite(160, 224, 227, 2),
+      createSmokeSprite(112, 194, 198, 3),
     ];
 
     const greenSprites = [
@@ -193,16 +193,16 @@
     ];
 
     const darkSprites = [
-      createSmokeSprite(4, 14, 16, 4),
-      createSmokeSprite(3, 10, 12, 5),
+      createSmokeSprite(10, 32, 35, 4),
+      createSmokeSprite(7, 24, 27, 5),
     ];
 
-    const PUFF_COUNT = 22;
+    const PUFF_COUNT = 24;
     const puffs = [];
 
     function createPuff(index) {
-      const size = 270 + Math.random() * 250;
-      const isDark = index % 4 === 0;
+      const size = 300 + Math.random() * 280;
+      const isDark = index % 5 === 0;
       return {
         x: Math.random() * (width + 160) - 80,
         y: (index / PUFF_COUNT) * (height + size * 1.2) - size * 0.4,
@@ -213,8 +213,8 @@
         phase: Math.random() * Math.PI * 2,
         angle: Math.random() * Math.PI * 2,
         rotSpeed: (Math.random() - 0.5) * 0.005,
-        alpha: isDark ? 0.55 + Math.random() * 0.2 : 0.38 + Math.random() * 0.26,
-        toneShift: (Math.random() - 0.5) * 0.16,
+        alpha: isDark ? 0.48 + Math.random() * 0.18 : 0.62 + Math.random() * 0.28,
+        toneShift: (Math.random() - 0.5) * 0.14,
         spriteIdx: index % aquaSprites.length,
         darkIdx: index % darkSprites.length,
         isDark,
@@ -234,12 +234,23 @@
       tick += 1;
       scrollBoost *= 0.92;
 
-      const bgR = Math.round(lerp(6, 3, scrollProgress));
-      const bgG = Math.round(lerp(17, 16, scrollProgress));
-      const bgB = Math.round(lerp(19, 14, scrollProgress));
+      // Fundo base em tom Aqua Splash profundo (#103034) no topo -> verde escuro no final
+      const bgR = Math.round(lerp(16, 6, scrollProgress));
+      const bgG = Math.round(lerp(48, 28, scrollProgress));
+      const bgB = Math.round(lerp(52, 22, scrollProgress));
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
       ctx.fillStyle = `rgb(${bgR}, ${bgG}, ${bgB})`;
+      ctx.fillRect(0, 0, width, height);
+
+      // Véu luminoso suave na cor atual para evidenciar o Aqua Splash (#85CED1)
+      const ambR = Math.round(lerp(133, 15, scrollProgress));
+      const ambG = Math.round(lerp(206, 240, scrollProgress));
+      const ambB = Math.round(lerp(209, 91, scrollProgress));
+      const ambGrad = ctx.createRadialGradient(width * 0.5, height * 0.38, 40, width * 0.5, height * 0.45, Math.max(width, height) * 0.78);
+      ambGrad.addColorStop(0, `rgba(${ambR}, ${ambG}, ${ambB}, 0.24)`);
+      ambGrad.addColorStop(1, `rgba(${ambR}, ${ambG}, ${ambB}, 0.02)`);
+      ctx.fillStyle = ambGrad;
       ctx.fillRect(0, 0, width, height);
 
       for (let i = 0; i < puffs.length; i++) {
