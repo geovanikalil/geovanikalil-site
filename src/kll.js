@@ -229,7 +229,7 @@
 
     // Interação de hover e clique das caixas/botões com o fundo de fumaça
     const INTERACTIVE_SEL =
-      '.btn, .nav-link, .lang-btn, .filter-btn, .copy-btn, .social-card, .terminal-card, .timeline-item, .skills-card, .project-card, .article-card, .contact-box, .contact-email-box, .tag, .section-eyebrow, .status-badge, .brand-mark, .mobile-menu-btn, .modal-close';
+      '.hero-title, .btn, .nav-link, .lang-btn, .filter-btn, .copy-btn, .social-card, .terminal-card, .timeline-item, .skills-card, .project-card, .article-card, .contact-box, .contact-email-box, .tag, .section-eyebrow, .status-badge, .brand-mark, .mobile-menu-btn, .modal-close';
 
     const bgPointer = {
       x: width * 0.5,
