@@ -186,10 +186,11 @@
       createSmokeSprite(112, 194, 198, 3),
     ];
 
+    // Tons puros em Verde Terminal (#0FF05B)
     const greenSprites = [
       createSmokeSprite(15, 240, 91, 1),
-      createSmokeSprite(58, 245, 134, 2),
-      createSmokeSprite(22, 218, 96, 3),
+      createSmokeSprite(15, 240, 91, 2),
+      createSmokeSprite(15, 240, 91, 3),
     ];
 
     const darkSprites = [
@@ -304,10 +305,10 @@
       scrollBoost *= 0.92;
       bgPointer.strength += (bgPointer.targetStrength - bgPointer.strength) * 0.08;
 
-      // Fundo base em tom Aqua Splash profundo (#103034) no topo -> verde escuro no final
-      const bgR = Math.round(lerp(16, 6, scrollProgress));
+      // Fundo base em tom Aqua Splash profundo (#103034) no topo -> Verde Terminal escuro no final
+      const bgR = Math.round(lerp(16, 3, scrollProgress));
       const bgG = Math.round(lerp(48, 28, scrollProgress));
-      const bgB = Math.round(lerp(52, 22, scrollProgress));
+      const bgB = Math.round(lerp(52, 11, scrollProgress));
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
       ctx.fillStyle = `rgb(${bgR}, ${bgG}, ${bgB})`;
