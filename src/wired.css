@@ -9,11 +9,11 @@
 }
 
 :root {
-  --bg-primary: #103034;
-  --bg-secondary: #0a2023;
-  --bg-surface: rgba(18, 48, 52, 0.72);
-  --bg-surface-hover: rgba(24, 62, 66, 0.88);
-  --bg-elevated: #143a3f;
+  --bg-primary: #38868C;
+  --bg-secondary: #225E64;
+  --bg-surface: rgba(14, 46, 50, 0.56);
+  --bg-surface-hover: rgba(18, 58, 63, 0.72);
+  --bg-elevated: #1c4e53;
 
   --text-primary: #ffffff;
   --text-secondary: #ffffff;
@@ -67,6 +67,7 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   position: relative;
+  text-shadow: 0 1px 10px rgba(6, 26, 30, 0.42);
 }
 
 .bg-ambient {
@@ -75,7 +76,7 @@ body {
   z-index: -2;
   pointer-events: none;
   overflow: hidden;
-  background-color: #103034;
+  background-color: #38868C;
 }
 
 .smoke-canvas {
@@ -93,9 +94,9 @@ body {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  backdrop-filter: blur(4px) saturate(125%);
-  -webkit-backdrop-filter: blur(4px) saturate(125%);
-  background-color: rgba(16, 48, 52, 0.08);
+  backdrop-filter: blur(4px) saturate(120%);
+  -webkit-backdrop-filter: blur(4px) saturate(120%);
+  background-color: rgba(16, 48, 52, 0.06);
 }
 
 ::selection {
@@ -286,7 +287,7 @@ pre,
   width: 44px;
   height: 44px;
   border-radius: 11px;
-  background: #09181A;
+  background: rgba(24, 72, 78, 0.85);
   border: 1px solid var(--accent-terminal);
   display: grid;
   place-items: center;
@@ -295,7 +296,7 @@ pre,
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0.03em;
-  color: #E2F5F6;
+  color: #ffffff;
   box-shadow: 0 0 16px var(--accent-glow);
   transition: border-color 180ms linear, box-shadow 180ms linear;
 }
@@ -552,11 +553,11 @@ pre,
 }
 
 .terminal-card {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.025) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(180deg, rgba(16, 52, 56, 0.52) 0%, rgba(10, 34, 38, 0.42) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: var(--radius-lg);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
     0 24px 60px rgba(0, 0, 0, 0.36);
   overflow: hidden;
   backdrop-filter: blur(24px) saturate(160%);

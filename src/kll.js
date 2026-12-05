@@ -179,11 +179,11 @@
       return off;
     }
 
-    // Tons Aqua Splash (#85CED1) bem evidentes e vibrantes no topo
+    // Tons reais e bem evidentes de Aqua Splash (#85CED1)
     const aquaSprites = [
       createSmokeSprite(133, 206, 209, 1),
-      createSmokeSprite(160, 224, 227, 2),
-      createSmokeSprite(112, 194, 198, 3),
+      createSmokeSprite(174, 228, 230, 2),
+      createSmokeSprite(108, 192, 196, 3),
     ];
 
     // Tons puros em Verde Terminal (#0FF05B)
@@ -193,16 +193,21 @@
       createSmokeSprite(15, 240, 91, 3),
     ];
 
-    const darkSprites = [
-      createSmokeSprite(10, 32, 35, 4),
-      createSmokeSprite(7, 24, 27, 5),
+    const darkAquaSprites = [
+      createSmokeSprite(28, 86, 92, 4),
+      createSmokeSprite(20, 68, 74, 5),
     ];
 
-    const PUFF_COUNT = 24;
+    const darkGreenSprites = [
+      createSmokeSprite(4, 22, 10, 4),
+      createSmokeSprite(3, 16, 8, 5),
+    ];
+
+    const PUFF_COUNT = 26;
     const puffs = [];
 
     function createPuff(index) {
-      const size = 300 + Math.random() * 280;
+      const size = 300 + Math.random() * 290;
       const isDark = index % 5 === 0;
       return {
         x: Math.random() * (width + 160) - 80,
@@ -216,10 +221,10 @@
         phase: Math.random() * Math.PI * 2,
         angle: Math.random() * Math.PI * 2,
         rotSpeed: (Math.random() - 0.5) * 0.005,
-        alpha: isDark ? 0.48 + Math.random() * 0.18 : 0.62 + Math.random() * 0.28,
+        alpha: isDark ? 0.52 + Math.random() * 0.18 : 0.72 + Math.random() * 0.25,
         toneShift: (Math.random() - 0.5) * 0.14,
         spriteIdx: index % aquaSprites.length,
-        darkIdx: index % darkSprites.length,
+        darkIdx: index % darkAquaSprites.length,
         isDark,
       };
     }
@@ -305,22 +310,25 @@
       scrollBoost *= 0.92;
       bgPointer.strength += (bgPointer.targetStrength - bgPointer.strength) * 0.08;
 
-      // Fundo base em tom Aqua Splash profundo (#103034) no topo -> Verde Terminal escuro no final
-      const bgR = Math.round(lerp(16, 3, scrollProgress));
-      const bgG = Math.round(lerp(48, 28, scrollProgress));
-      const bgB = Math.round(lerp(52, 11, scrollProgress));
+      // Fundo base fiel ao Aqua Splash (#85CED1) no topo -> Verde Terminal escuro no final
+      const colorPhase = Math.max(0, (scrollProgress - 0.08) / 0.92);
+      const bgR = Math.round(lerp(56, 3, colorPhase));
+      const bgG = Math.round(lerp(134, 28, colorPhase));
+      const bgB = Math.round(lerp(140, 11, colorPhase));
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
       ctx.fillStyle = `rgb(${bgR}, ${bgG}, ${bgB})`;
       ctx.fillRect(0, 0, width, height);
 
-      // Véu luminoso suave na cor atual para evidenciar o Aqua Splash (#85CED1)
-      const ambR = Math.round(lerp(133, 15, scrollProgress));
-      const ambG = Math.round(lerp(206, 240, scrollProgress));
-      const ambB = Math.round(lerp(209, 91, scrollProgress));
-      const ambGrad = ctx.createRadialGradient(width * 0.5, height * 0.38, 40, width * 0.5, height * 0.45, Math.max(width, height) * 0.78);
-      ambGrad.addColorStop(0, `rgba(${ambR}, ${ambG}, ${ambB}, 0.24)`);
-      ambGrad.addColorStop(1, `rgba(${ambR}, ${ambG}, ${ambB}, 0.02)`);
+      // Brilho central bem evidente em Aqua Splash (#85CED1) no topo -> Verde Terminal (#0FF05B) embaixo
+      const ambR = Math.round(lerp(133, 15, colorPhase));
+      const ambG = Math.round(lerp(206, 240, colorPhase));
+      const ambB = Math.round(lerp(209, 91, colorPhase));
+      const topPresence = lerp(0.58, 0.26, colorPhase);
+      const ambGrad = ctx.createRadialGradient(width * 0.5, height * 0.35, 30, width * 0.5, height * 0.45, Math.max(width, height) * 0.82);
+      ambGrad.addColorStop(0, `rgba(${ambR}, ${ambG}, ${ambB}, ${topPresence})`);
+      ambGrad.addColorStop(0.55, `rgba(${ambR}, ${ambG}, ${ambB}, ${topPresence * 0.42})`);
+      ambGrad.addColorStop(1, `rgba(${ambR}, ${ambG}, ${ambB}, 0.04)`);
       ctx.fillStyle = ambGrad;
       ctx.fillRect(0, 0, width, height);
 
@@ -380,10 +388,17 @@
 
         if (p.isDark) {
           ctx.globalCompositeOperation = 'source-over';
-          ctx.globalAlpha = p.alpha;
-          ctx.drawImage(darkSprites[p.darkIdx], -drawSize / 2, -drawSize / 2, drawSize, drawSize);
+          if (1 - colorPhase > 0.01) {
+            ctx.globalAlpha = p.alpha * (1 - colorPhase);
+            ctx.drawImage(darkAquaSprites[p.darkIdx], -drawSize / 2, -drawSize / 2, drawSize, drawSize);
+          }
+          if (colorPhase > 0.01) {
+            ctx.globalAlpha = p.alpha * colorPhase;
+            ctx.drawImage(darkGreenSprites[p.darkIdx], -drawSize / 2, -drawSize / 2, drawSize, drawSize);
+          }
         } else {
-          const t = Math.min(1, Math.max(0, scrollProgress + p.toneShift));
+          // 100% puro Aqua Splash (#85CED1) no topo sem vazar verde antes de rolar
+          const t = colorPhase === 0 ? 0 : Math.min(1, Math.max(0, colorPhase + p.toneShift));
           ctx.globalCompositeOperation = 'source-over';
 
           if (1 - t > 0.01) {
