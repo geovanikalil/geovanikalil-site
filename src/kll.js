@@ -32,14 +32,14 @@
 
   function updateDynamicColors(progress) {
     const rootStyle = document.documentElement.style;
-    const r = lerpChannel(56, 15, progress);
-    const g = lerpChannel(189, 240, progress);
-    const b = lerpChannel(248, 91, progress);
+    const r = lerpChannel(133, 15, progress);
+    const g = lerpChannel(206, 240, progress);
+    const b = lerpChannel(209, 91, progress);
 
     rootStyle.setProperty('--accent-terminal', `rgb(${r}, ${g}, ${b})`);
-    rootStyle.setProperty('--accent-glow', `rgba(${r}, ${g}, ${b}, 0.2)`);
-    rootStyle.setProperty('--accent-glow-strong', `rgba(${r}, ${g}, ${b}, 0.38)`);
-    rootStyle.setProperty('--accent-subtle', `rgba(${r}, ${g}, ${b}, 0.12)`);
+    rootStyle.setProperty('--accent-glow', `rgba(${r}, ${g}, ${b}, 0.22)`);
+    rootStyle.setProperty('--accent-glow-strong', `rgba(${r}, ${g}, ${b}, 0.4)`);
+    rootStyle.setProperty('--accent-subtle', `rgba(${r}, ${g}, ${b}, 0.14)`);
     rootStyle.setProperty('--border-subtle', `rgba(${r}, ${g}, ${b}, 0.18)`);
     rootStyle.setProperty('--border-blue', `rgba(${r}, ${g}, ${b}, 0.36)`);
     rootStyle.setProperty('--border-blue-strong', `rgba(${r}, ${g}, ${b}, 0.72)`);
@@ -52,14 +52,14 @@
       const posRatio = Math.min(1, Math.max(0, absTop / docHeight));
       const tBtn = Math.min(1, Math.max(0, progress * 0.7 + posRatio * 0.3));
 
-      const br = lerpChannel(56, 15, tBtn);
-      const bg = lerpChannel(189, 240, tBtn);
-      const bb = lerpChannel(248, 91, tBtn);
+      const br = lerpChannel(133, 15, tBtn);
+      const bg = lerpChannel(206, 240, tBtn);
+      const bb = lerpChannel(209, 91, tBtn);
 
       btn.style.setProperty('--btn-accent', `rgb(${br}, ${bg}, ${bb})`);
       btn.style.setProperty('--btn-glow', `rgba(${br}, ${bg}, ${bb}, 0.22)`);
       btn.style.setProperty('--btn-glow-strong', `rgba(${br}, ${bg}, ${bb}, 0.4)`);
-      btn.style.setProperty('--btn-subtle', `rgba(${br}, ${bg}, ${bb}, 0.13)`);
+      btn.style.setProperty('--btn-subtle', `rgba(${br}, ${bg}, ${bb}, 0.14)`);
       btn.style.setProperty('--btn-border', `rgba(${br}, ${bg}, ${bb}, 0.42)`);
     });
   }
@@ -179,11 +179,11 @@
       return off;
     }
 
-    // Tons azuis iluminados (azul ciano / gelo) para ter o mesmo contraste e nitidez do verde
-    const blueSprites = [
-      createSmokeSprite(110, 205, 255, 1),
-      createSmokeSprite(72, 178, 255, 2),
-      createSmokeSprite(150, 224, 255, 3),
+    // Tons Aqua Splash (#85CED1) iluminados para destaque nítido no topo
+    const aquaSprites = [
+      createSmokeSprite(133, 206, 209, 1),
+      createSmokeSprite(156, 222, 224, 2),
+      createSmokeSprite(104, 186, 190, 3),
     ];
 
     const greenSprites = [
@@ -193,8 +193,8 @@
     ];
 
     const darkSprites = [
-      createSmokeSprite(3, 6, 16, 4),
-      createSmokeSprite(2, 5, 14, 5),
+      createSmokeSprite(4, 14, 16, 4),
+      createSmokeSprite(3, 10, 12, 5),
     ];
 
     const PUFF_COUNT = 22;
@@ -215,7 +215,7 @@
         rotSpeed: (Math.random() - 0.5) * 0.005,
         alpha: isDark ? 0.55 + Math.random() * 0.2 : 0.38 + Math.random() * 0.26,
         toneShift: (Math.random() - 0.5) * 0.16,
-        spriteIdx: index % blueSprites.length,
+        spriteIdx: index % aquaSprites.length,
         darkIdx: index % darkSprites.length,
         isDark,
       };
@@ -234,9 +234,9 @@
       tick += 1;
       scrollBoost *= 0.92;
 
-      const bgR = Math.round(lerp(4, 3, scrollProgress));
-      const bgG = Math.round(lerp(9, 15, scrollProgress));
-      const bgB = Math.round(lerp(24, 18, scrollProgress));
+      const bgR = Math.round(lerp(6, 3, scrollProgress));
+      const bgG = Math.round(lerp(17, 16, scrollProgress));
+      const bgB = Math.round(lerp(19, 14, scrollProgress));
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
       ctx.fillStyle = `rgb(${bgR}, ${bgG}, ${bgB})`;
@@ -275,7 +275,7 @@
 
           if (1 - t > 0.01) {
             ctx.globalAlpha = p.alpha * (1 - t);
-            ctx.drawImage(blueSprites[p.spriteIdx], -drawSize / 2, -drawSize / 2, drawSize, drawSize);
+            ctx.drawImage(aquaSprites[p.spriteIdx], -drawSize / 2, -drawSize / 2, drawSize, drawSize);
           }
           if (t > 0.01) {
             ctx.globalAlpha = p.alpha * t;

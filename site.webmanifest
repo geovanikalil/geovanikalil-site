@@ -4,8 +4,8 @@
   "description": "// the wired",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0A1128",
-  "theme_color": "#0A1128",
+  "background_color": "#09181A",
+  "theme_color": "#09181A",
   "icons": [
     {
       "src": "/favicon-48.png",

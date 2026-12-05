@@ -9,24 +9,24 @@
 }
 
 :root {
-  --bg-primary: #0A1128;
-  --bg-secondary: #070c1d;
-  --bg-surface: rgba(11, 20, 48, 0.78);
-  --bg-surface-hover: rgba(16, 30, 68, 0.92);
-  --bg-elevated: #0f1a3c;
+  --bg-primary: #09181A;
+  --bg-secondary: #061214;
+  --bg-surface: rgba(13, 34, 36, 0.78);
+  --bg-surface-hover: rgba(18, 46, 49, 0.92);
+  --bg-elevated: #0e2427;
 
   --text-primary: #ffffff;
   --text-secondary: #ffffff;
   --text-muted: #ffffff;
 
-  --accent-terminal: rgb(56, 189, 248);
-  --accent-glow: rgba(56, 189, 248, 0.2);
-  --accent-glow-strong: rgba(56, 189, 248, 0.38);
-  --accent-subtle: rgba(56, 189, 248, 0.12);
+  --accent-terminal: rgb(133, 206, 209);
+  --accent-glow: rgba(133, 206, 209, 0.22);
+  --accent-glow-strong: rgba(133, 206, 209, 0.4);
+  --accent-subtle: rgba(133, 206, 209, 0.14);
 
-  --border-subtle: rgba(56, 189, 248, 0.18);
-  --border-blue: rgba(56, 189, 248, 0.36);
-  --border-blue-strong: rgba(56, 189, 248, 0.72);
+  --border-subtle: rgba(133, 206, 209, 0.18);
+  --border-blue: rgba(133, 206, 209, 0.36);
+  --border-blue-strong: rgba(133, 206, 209, 0.72);
 
   --font-display: 'Planet Kosmos', Arial, sans-serif;
   --font-sans: Arial, Helvetica, sans-serif;
@@ -75,7 +75,7 @@ body {
   z-index: -2;
   pointer-events: none;
   overflow: hidden;
-  background-color: #070d20;
+  background-color: #071416;
 }
 
 .smoke-canvas {
@@ -95,7 +95,7 @@ body {
   pointer-events: none;
   backdrop-filter: blur(5px) saturate(118%);
   -webkit-backdrop-filter: blur(5px) saturate(118%);
-  background-color: rgba(6, 11, 26, 0.14);
+  background-color: rgba(7, 20, 22, 0.14);
 }
 
 ::selection {
@@ -286,7 +286,7 @@ pre,
   width: 44px;
   height: 44px;
   border-radius: 11px;
-  background: #0A1128;
+  background: #09181A;
   border: 1px solid var(--accent-terminal);
   display: grid;
   place-items: center;
@@ -295,13 +295,13 @@ pre,
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0.03em;
-  color: #ecf8ff;
+  color: #E2F5F6;
   box-shadow: 0 0 16px var(--accent-glow);
   transition: border-color 180ms linear, box-shadow 180ms linear;
 }
 
 .brand-text {
-  color: #ecf8ff;
+  color: #E2F5F6;
   font-family: var(--font-sans);
   font-size: 1.15rem;
   font-weight: 600;
@@ -474,11 +474,11 @@ pre,
   letter-spacing: 0.06em;
   word-spacing: 0.32em;
   margin-bottom: 1.85rem;
-  background: linear-gradient(95deg, #bae6fd 0%, #7dd3fc 38%, #6ee7b7 72%, #0FF05B 100%);
+  background: linear-gradient(95deg, #E2F5F6 0%, #85CED1 42%, #5EEAD4 74%, #0FF05B 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.22));
+  filter: drop-shadow(0 0 20px rgba(133, 206, 209, 0.28));
 }
 
 .hero-description {
@@ -552,7 +552,7 @@ pre,
   border-radius: 50%;
 }
 
-.terminal-dot.blue-1 { background: #38bdf8; opacity: 0.45; }
+.terminal-dot.blue-1 { background: #85CED1; opacity: 0.55; }
 .terminal-dot.blue-2 { background: #34d399; opacity: 0.7; }
 .terminal-dot.blue-3 { background: #0FF05B; }
 
@@ -948,7 +948,7 @@ pre,
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(7, 12, 29, 0.88);
+  background: rgba(6, 18, 20, 0.88);
   backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
@@ -969,7 +969,7 @@ pre,
   max-width: 740px;
   max-height: 85vh;
   overflow-y: auto;
-  background: linear-gradient(180deg, rgba(16, 26, 56, 0.82) 0%, rgba(10, 17, 40, 0.88) 100%);
+  background: linear-gradient(180deg, rgba(14, 36, 39, 0.84) 0%, rgba(9, 24, 26, 0.9) 100%);
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-radius: var(--radius-lg);
   padding: 2.5rem;
@@ -1030,7 +1030,7 @@ pre,
 }
 
 .modal-body pre {
-  background: #070c1d;
+  background: #061214;
   border: 1px solid var(--border-subtle);
   padding: 1.25rem;
   border-radius: var(--radius-sm);
@@ -1190,7 +1190,7 @@ pre,
     top: var(--header-height);
     left: 0;
     right: 0;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(10, 17, 40, 0.55) 100%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(9, 24, 26, 0.65) 100%);
     backdrop-filter: blur(24px) saturate(160%);
     -webkit-backdrop-filter: blur(24px) saturate(160%);
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
