@@ -1163,6 +1163,229 @@ pre,
   gap: 1.5rem;
 }
 
+/* Sombreamento e interação luminosa com o fundo em todas as caixas e botões */
+.terminal-card,
+.timeline-item,
+.skills-card,
+.project-card,
+.article-card,
+.contact-box,
+.contact-email-box,
+.btn,
+.nav-link,
+.lang-switcher,
+.lang-btn,
+.filter-btn,
+.copy-btn,
+.social-card,
+.tag,
+.section-eyebrow,
+.status-badge,
+.brand-mark,
+.mobile-menu-btn,
+.modal-close {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 50%;
+}
+
+/* Sombreamento nas caixas */
+.terminal-card,
+.timeline-item,
+.skills-card,
+.project-card,
+.article-card,
+.contact-box,
+.contact-email-box {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 14px 36px rgba(0, 0, 0, 0.42),
+    0 4px 12px rgba(0, 0, 0, 0.28);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, background 220ms ease, border-color 220ms ease;
+}
+
+.terminal-card:hover,
+.timeline-item:hover,
+.skills-card:hover,
+.project-card:hover,
+.article-card:hover,
+.contact-box:hover,
+.contact-email-box:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 22px 52px rgba(0, 0, 0, 0.54),
+    0 0 28px -6px var(--accent-glow);
+}
+
+.terminal-card:active,
+.terminal-card.is-clicked,
+.timeline-item:active,
+.timeline-item.is-clicked,
+.skills-card:active,
+.skills-card.is-clicked,
+.project-card:active,
+.project-card.is-clicked,
+.article-card:active,
+.article-card.is-clicked,
+.contact-box:active,
+.contact-box.is-clicked,
+.contact-email-box:active,
+.contact-email-box.is-clicked {
+  transform: scale(0.992);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 22px rgba(0, 0, 0, 0.46),
+    0 0 34px -2px var(--accent-glow-strong);
+}
+
+/* Sombreamento nos botões, links e etiquetas */
+.btn,
+.lang-switcher,
+.filter-btn,
+.copy-btn,
+.social-card,
+.tag,
+.section-eyebrow,
+.status-badge,
+.brand-mark,
+.mobile-menu-btn,
+.modal-close {
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.34),
+    0 2px 6px rgba(0, 0, 0, 0.22);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, background 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+
+.nav-link,
+.lang-btn {
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, background 180ms ease, color 180ms ease, opacity 180ms ease;
+}
+
+.btn:hover,
+.nav-link:hover,
+.nav-link.active,
+.lang-btn:hover,
+.lang-btn.active,
+.filter-btn:hover,
+.filter-btn.active,
+.copy-btn:hover,
+.social-card:hover,
+.tag:hover,
+.section-eyebrow:hover,
+.status-badge:hover,
+.brand:hover .brand-mark,
+.mobile-menu-btn:hover,
+.modal-close:hover {
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.44),
+    0 0 20px -4px var(--accent-glow);
+}
+
+.btn:hover,
+.filter-btn:hover,
+.copy-btn:hover,
+.social-card:hover,
+.tag:hover {
+  transform: translateY(-1.5px);
+}
+
+.btn:active,
+.btn.is-clicked,
+.nav-link:active,
+.nav-link.is-clicked,
+.lang-btn:active,
+.lang-btn.is-clicked,
+.filter-btn:active,
+.filter-btn.is-clicked,
+.copy-btn:active,
+.copy-btn.is-clicked,
+.social-card:active,
+.social-card.is-clicked,
+.tag:active,
+.tag.is-clicked,
+.section-eyebrow:active,
+.section-eyebrow.is-clicked,
+.brand-mark:active,
+.brand-mark.is-clicked,
+.mobile-menu-btn:active,
+.modal-close:active {
+  transform: scale(0.96) translateY(1px);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.42),
+    0 0 26px var(--accent-glow-strong);
+}
+
+/* Reflexo luminoso interno que acompanha o mouse sobre caixas e botões */
+.terminal-card::after,
+.timeline-item::after,
+.skills-card::after,
+.project-card::after,
+.article-card::after,
+.contact-box::after,
+.contact-email-box::after,
+.btn::after,
+.nav-link::after,
+.lang-btn::after,
+.filter-btn::after,
+.copy-btn::after,
+.social-card::after,
+.tag::after,
+.section-eyebrow::after,
+.status-badge::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    220px circle at var(--mx) var(--my),
+    var(--accent-glow-strong) 0%,
+    var(--accent-subtle) 40%,
+    transparent 72%
+  );
+  transition: opacity 220ms ease;
+}
+
+.terminal-card:hover::after,
+.timeline-item:hover::after,
+.skills-card:hover::after,
+.project-card:hover::after,
+.article-card:hover::after,
+.contact-box:hover::after,
+.contact-email-box:hover::after,
+.btn:hover::after,
+.nav-link:hover::after,
+.lang-btn:hover::after,
+.filter-btn:hover::after,
+.copy-btn:hover::after,
+.social-card:hover::after,
+.tag:hover::after,
+.section-eyebrow:hover::after,
+.status-badge:hover::after {
+  opacity: 0.72;
+}
+
+.terminal-card.is-clicked::after,
+.timeline-item.is-clicked::after,
+.skills-card.is-clicked::after,
+.project-card.is-clicked::after,
+.article-card.is-clicked::after,
+.contact-box.is-clicked::after,
+.contact-email-box.is-clicked::after,
+.btn.is-clicked::after,
+.nav-link.is-clicked::after,
+.lang-btn.is-clicked::after,
+.filter-btn.is-clicked::after,
+.copy-btn.is-clicked::after,
+.social-card.is-clicked::after,
+.tag.is-clicked::after,
+.section-eyebrow.is-clicked::after,
+.status-badge.is-clicked::after {
+  opacity: 1;
+}
+
 @media (max-width: 960px) {
   .hero-grid,
   .about-grid,

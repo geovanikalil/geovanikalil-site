@@ -208,6 +208,8 @@
         y: (index / PUFF_COUNT) * (height + size * 1.2) - size * 0.4,
         size,
         vy: 0.42 + Math.random() * 0.36,
+        vxPush: 0,
+        vyPush: 0,
         swayAmp: 0.32 + Math.random() * 0.35,
         swayFreq: 0.0045 + Math.random() * 0.004,
         phase: Math.random() * Math.PI * 2,
@@ -225,6 +227,73 @@
       puffs.push(createPuff(i));
     }
 
+    // Interação de hover e clique das caixas/botões com o fundo de fumaça
+    const INTERACTIVE_SEL =
+      '.btn, .nav-link, .lang-btn, .filter-btn, .copy-btn, .social-card, .terminal-card, .timeline-item, .skills-card, .project-card, .article-card, .contact-box, .contact-email-box, .tag, .section-eyebrow, .status-badge, .brand-mark, .mobile-menu-btn, .modal-close';
+
+    const bgPointer = {
+      x: width * 0.5,
+      y: height * 0.5,
+      targetStrength: 0,
+      strength: 0,
+      overBox: false,
+    };
+    const bgRipples = [];
+
+    document.addEventListener(
+      'pointermove',
+      (e) => {
+        bgPointer.x = e.clientX;
+        bgPointer.y = e.clientY;
+        const targetEl = e.target && e.target.closest ? e.target.closest(INTERACTIVE_SEL) : null;
+        bgPointer.overBox = Boolean(targetEl);
+        bgPointer.targetStrength = targetEl ? 1 : 0.28;
+
+        if (targetEl) {
+          const rect = targetEl.getBoundingClientRect();
+          targetEl.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
+          targetEl.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('pointerleave', () => {
+      bgPointer.targetStrength = 0;
+      bgPointer.overBox = false;
+    });
+
+    document.addEventListener(
+      'pointerdown',
+      (e) => {
+        const targetEl = e.target && e.target.closest ? e.target.closest(INTERACTIVE_SEL) : null;
+        const isBox = Boolean(targetEl);
+
+        bgPointer.x = e.clientX;
+        bgPointer.y = e.clientY;
+        bgPointer.strength = Math.max(bgPointer.strength, isBox ? 1.35 : 0.75);
+
+        bgRipples.push({
+          x: e.clientX,
+          y: e.clientY,
+          radius: 16,
+          maxRadius: isBox ? 380 : 240,
+          speed: isBox ? 7.5 : 5.5,
+          alpha: isBox ? 0.65 : 0.36,
+          force: isBox ? 4.8 : 2.2,
+        });
+
+        if (targetEl) {
+          const rect = targetEl.getBoundingClientRect();
+          targetEl.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
+          targetEl.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
+          targetEl.classList.add('is-clicked');
+          setTimeout(() => targetEl.classList.remove('is-clicked'), 240);
+        }
+      },
+      { passive: true }
+    );
+
     function lerp(a, b, t) {
       return a + (b - a) * t;
     }
@@ -233,6 +302,7 @@
     function renderSmoke() {
       tick += 1;
       scrollBoost *= 0.92;
+      bgPointer.strength += (bgPointer.targetStrength - bgPointer.strength) * 0.08;
 
       // Fundo base em tom Aqua Splash profundo (#103034) no topo -> verde escuro no final
       const bgR = Math.round(lerp(16, 6, scrollProgress));
@@ -256,8 +326,39 @@
       for (let i = 0; i < puffs.length; i++) {
         const p = puffs[i];
 
-        p.y -= p.vy + scrollBoost * 0.2;
-        p.x += Math.sin(tick * p.swayFreq + p.phase) * p.swayAmp;
+        // Desvio suave da fumaça ao passar o mouse sobre caixas/botões
+        if (bgPointer.strength > 0.05) {
+          const dx = p.x - bgPointer.x;
+          const dy = p.y - bgPointer.y;
+          const distSq = dx * dx + dy * dy;
+          const interactDist = bgPointer.overBox ? 280 : 190;
+          if (distSq > 4 && distSq < interactDist * interactDist) {
+            const dist = Math.sqrt(distSq);
+            const push = (1 - dist / interactDist) * 0.55 * bgPointer.strength;
+            p.vxPush += (dx / dist) * push;
+            p.vyPush += (dy / dist) * push;
+          }
+        }
+
+        // Sopro da fumaça causado pelas ondas de clique
+        for (let rIdx = 0; rIdx < bgRipples.length; rIdx++) {
+          const rp = bgRipples[rIdx];
+          const dx = p.x - rp.x;
+          const dy = p.y - rp.y;
+          const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+          const band = Math.abs(dist - rp.radius);
+          if (band < 110) {
+            const impulse = (1 - band / 110) * rp.force * rp.alpha * 0.45;
+            p.vxPush += (dx / dist) * impulse;
+            p.vyPush += (dy / dist) * impulse;
+          }
+        }
+
+        p.vxPush *= 0.92;
+        p.vyPush *= 0.92;
+
+        p.y -= p.vy + scrollBoost * 0.2 - p.vyPush;
+        p.x += Math.sin(tick * p.swayFreq + p.phase) * p.swayAmp + p.vxPush;
         p.angle += p.rotSpeed;
 
         const half = p.size * 0.6;
@@ -295,6 +396,46 @@
         }
 
         ctx.restore();
+      }
+
+      // Brilho de fundo reagindo diretamente atrás da caixa/botão sob o mouse
+      if (bgPointer.strength > 0.02) {
+        const glowRadius = bgPointer.overBox ? 270 : 180;
+        const glowAlpha = Math.min(0.45, bgPointer.strength * (bgPointer.overBox ? 0.34 : 0.14));
+        ctx.globalCompositeOperation = 'screen';
+        ctx.globalAlpha = 1;
+        const spot = ctx.createRadialGradient(bgPointer.x, bgPointer.y, 10, bgPointer.x, bgPointer.y, glowRadius);
+        spot.addColorStop(0, `rgba(${ambR}, ${ambG}, ${ambB}, ${glowAlpha})`);
+        spot.addColorStop(0.5, `rgba(${ambR}, ${ambG}, ${ambB}, ${glowAlpha * 0.38})`);
+        spot.addColorStop(1, `rgba(${ambR}, ${ambG}, ${ambB}, 0)`);
+        ctx.fillStyle = spot;
+        ctx.beginPath();
+        ctx.arc(bgPointer.x, bgPointer.y, glowRadius, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Ondas luminosas no fundo ao clicar em caixas ou botões
+      for (let rIdx = bgRipples.length - 1; rIdx >= 0; rIdx--) {
+        const rp = bgRipples[rIdx];
+        rp.radius += rp.speed;
+        rp.alpha *= 0.945;
+
+        if (rp.alpha < 0.015 || rp.radius > rp.maxRadius) {
+          bgRipples.splice(rIdx, 1);
+          continue;
+        }
+
+        ctx.globalCompositeOperation = 'screen';
+        ctx.globalAlpha = 1;
+        const innerR = Math.max(1, rp.radius * 0.55);
+        const rGrad = ctx.createRadialGradient(rp.x, rp.y, innerR, rp.x, rp.y, rp.radius);
+        rGrad.addColorStop(0, `rgba(${ambR}, ${ambG}, ${ambB}, 0)`);
+        rGrad.addColorStop(0.72, `rgba(${ambR}, ${ambG}, ${ambB}, ${rp.alpha * 0.55})`);
+        rGrad.addColorStop(1, `rgba(${ambR}, ${ambG}, ${ambB}, 0)`);
+        ctx.fillStyle = rGrad;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.radius, 0, Math.PI * 2);
+        ctx.fill();
       }
 
       ctx.globalAlpha = 1;
