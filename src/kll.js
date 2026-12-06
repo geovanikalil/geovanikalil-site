@@ -32,11 +32,19 @@
 
   function updateDynamicColors(progress) {
     const rootStyle = document.documentElement.style;
-    const r = lerpChannel(133, 15, progress);
-    const g = lerpChannel(206, 240, progress);
-    const b = lerpChannel(209, 91, progress);
+    const colorPhase = Math.max(0, (progress - 0.08) / 0.92);
+    const r = lerpChannel(133, 15, colorPhase);
+    const g = lerpChannel(206, 240, colorPhase);
+    const b = lerpChannel(209, 91, colorPhase);
+
+    // Inversão dinâmica da logo kLL no scroll: k (Aqua -> Verde) e LL (Verde -> Aqua)
+    const invR = lerpChannel(15, 133, colorPhase);
+    const invG = lerpChannel(240, 206, colorPhase);
+    const invB = lerpChannel(91, 209, colorPhase);
 
     rootStyle.setProperty('--accent-terminal', `rgb(${r}, ${g}, ${b})`);
+    rootStyle.setProperty('--logo-k', `rgb(${r}, ${g}, ${b})`);
+    rootStyle.setProperty('--logo-ll', `rgb(${invR}, ${invG}, ${invB})`);
     rootStyle.setProperty('--accent-glow', `rgba(${r}, ${g}, ${b}, 0.32)`);
     rootStyle.setProperty('--accent-glow-strong', `rgba(${r}, ${g}, ${b}, 0.52)`);
     rootStyle.setProperty('--accent-subtle', `rgba(${r}, ${g}, ${b}, 0.22)`);
@@ -235,7 +243,7 @@
 
     // Interação de hover e clique das caixas/botões com o fundo de fumaça
     const INTERACTIVE_SEL =
-      '.hero-title, .btn, .nav-link, .lang-btn, .filter-btn, .copy-btn, .social-card, .terminal-card, .timeline-item, .skills-card, .project-card, .article-card, .contact-box, .contact-email-box, .tag, .section-eyebrow, .status-badge, .brand-mark, .mobile-menu-btn, .modal-close';
+      '.brand, .hero-title, .btn, .nav-link, .lang-btn, .filter-btn, .copy-btn, .social-card, .terminal-card, .timeline-item, .skills-card, .project-card, .article-card, .contact-box, .contact-email-box, .tag, .section-eyebrow, .status-badge, .mobile-menu-btn, .modal-close';
 
     const bgPointer = {
       x: width * 0.5,

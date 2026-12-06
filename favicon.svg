@@ -1,5 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#09181A"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" stroke="#85CED1" stroke-opacity="0.8" stroke-width="2"/>
-  <text x="32" y="42" text-anchor="middle" fill="#E2F5F6" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" font-size="30" letter-spacing="0.5">kLL</text>
+  <rect width="64" height="64" rx="12" fill="#09181A"/>
+  <g transform="translate(5, 21) scale(0.13)">
+    <path fill="#85CED1" d="M40 0 H93 L66 82 L119 48 H170 L106 88 L152 149 H102 L69 97 L43 149 H1 L46 16 Z"/>
+    <path fill="#0FF05B" d="M199 0 H256 L215 121 H281 L272 149 H161 L205 16 Z"/>
+    <path fill="#0FF05B" d="M319 0 H376 L335 121 H415 L400 149 H280 L325 16 Z"/>
+  </g>
 </svg>
