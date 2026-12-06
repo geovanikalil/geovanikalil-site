@@ -3,7 +3,7 @@ window.SITE_DATA = {
     pt: {
       nav: {
         home: 'início',
-        about: 'gk',
+        about: 'kLL',
         projects: 'projetos',
         articles: 'artigos',
         contact: 'contato',
@@ -72,7 +72,7 @@ window.SITE_DATA = {
     en: {
       nav: {
         home: 'home',
-        about: 'gk',
+        about: 'kLL',
         projects: 'projects',
         articles: 'articles',
         contact: 'contact',
