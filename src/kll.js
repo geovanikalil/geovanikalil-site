@@ -187,11 +187,11 @@
       return off;
     }
 
-    // Tons claros e arejados de Aqua Splash (#85CED1) para criar volume sobre o fundo Aqua Splash real
+    // Tons puros e luminosos de Aqua Splash (#85CED1) destacando sobre o fundo escuro (#0E2E31)
     const aquaSprites = [
-      createSmokeSprite(196, 238, 240, 1),
-      createSmokeSprite(222, 247, 248, 2),
-      createSmokeSprite(164, 226, 228, 3),
+      createSmokeSprite(133, 206, 209, 1),
+      createSmokeSprite(168, 228, 230, 2),
+      createSmokeSprite(110, 194, 198, 3),
     ];
 
     // Tons puros em Verde Terminal (#0FF05B)
@@ -201,10 +201,10 @@
       createSmokeSprite(15, 240, 91, 3),
     ];
 
-    // Contraste suave dentro do próprio tom Aqua Splash (sem escurecer para petróleo)
+    // Profundidade escura do topo (#0E2E31) combinando com a pegada dark do Verde Terminal embaixo
     const darkAquaSprites = [
-      createSmokeSprite(92, 176, 180, 4),
-      createSmokeSprite(108, 188, 192, 5),
+      createSmokeSprite(7, 26, 28, 4),
+      createSmokeSprite(5, 20, 22, 5),
     ];
 
     const darkGreenSprites = [
@@ -319,21 +319,21 @@
       scrollBoost *= 0.92;
       bgPointer.strength += (bgPointer.targetStrength - bgPointer.strength) * 0.08;
 
-      // Fundo base 100% Aqua Splash real (#85CED1) no topo -> Verde Terminal escuro no final
+      // Fundo base escuro Aqua (#0E2E31) no topo -> Verde Terminal escuro (#031C0B) no final
       const colorPhase = Math.max(0, (scrollProgress - 0.08) / 0.92);
-      const bgR = Math.round(lerp(133, 3, colorPhase));
-      const bgG = Math.round(lerp(206, 28, colorPhase));
-      const bgB = Math.round(lerp(209, 11, colorPhase));
+      const bgR = Math.round(lerp(14, 3, colorPhase));
+      const bgG = Math.round(lerp(46, 28, colorPhase));
+      const bgB = Math.round(lerp(49, 11, colorPhase));
       ctx.globalCompositeOperation = 'source-over';
       ctx.globalAlpha = 1;
       ctx.fillStyle = `rgb(${bgR}, ${bgG}, ${bgB})`;
       ctx.fillRect(0, 0, width, height);
 
-      // Brilho central luminoso em Aqua Splash no topo -> Verde Terminal (#0FF05B) embaixo
-      const ambR = Math.round(lerp(195, 15, colorPhase));
-      const ambG = Math.round(lerp(238, 240, colorPhase));
-      const ambB = Math.round(lerp(240, 91, colorPhase));
-      const topPresence = lerp(0.42, 0.26, colorPhase);
+      // Brilho central puro em Aqua Splash (#85CED1) no topo -> Verde Terminal (#0FF05B) embaixo
+      const ambR = Math.round(lerp(133, 15, colorPhase));
+      const ambG = Math.round(lerp(206, 240, colorPhase));
+      const ambB = Math.round(lerp(209, 91, colorPhase));
+      const topPresence = lerp(0.52, 0.26, colorPhase);
       const ambGrad = ctx.createRadialGradient(width * 0.5, height * 0.35, 30, width * 0.5, height * 0.45, Math.max(width, height) * 0.82);
       ambGrad.addColorStop(0, `rgba(${ambR}, ${ambG}, ${ambB}, ${topPresence})`);
       ambGrad.addColorStop(0.55, `rgba(${ambR}, ${ambG}, ${ambB}, ${topPresence * 0.42})`);
